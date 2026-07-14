@@ -47,9 +47,10 @@ http://127.0.0.1:8000/docs
 **4. Trigger a triage run** via `POST /acquire`, with a device connected via ADB (USB debugging enabled):
 ```json
 {
-  "device_id": "PHONE_01",
+  "device_id": "TEST_DEVICE_01",
   "targets": ["calls", "sms", "contacts", "media"],
-  "attempt_whatsapp": false
+  "attempt_whatsapp": true,
+  "whatsapp_mode": "both"
 }
 ```
 Set `"attempt_whatsapp": true` to also attempt WhatsApp live-database and backup recovery (requires root access on the device).
