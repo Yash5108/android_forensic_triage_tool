@@ -1,0 +1,2001 @@
+{
+  "nodes": [
+    {
+      "id": "sakshya.cli",
+      "label": "cli",
+      "layer": "cli",
+      "loc": 842,
+      "functions": 11,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 11
+    },
+    {
+      "id": "sakshya.timeparse",
+      "label": "timeparse",
+      "layer": "timeparse",
+      "loc": 84,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 5,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.config",
+      "label": "config",
+      "layer": "config",
+      "loc": 197,
+      "functions": 7,
+      "classes": 1,
+      "fan_in": 1,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.__init__",
+      "label": "__init__",
+      "layer": "__init__",
+      "loc": 62,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.hashing",
+      "label": "hashing",
+      "layer": "hashing",
+      "loc": 70,
+      "functions": 7,
+      "classes": 0,
+      "fan_in": 13,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.watchlist",
+      "label": "watchlist",
+      "layer": "watchlist",
+      "loc": 123,
+      "functions": 6,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.models",
+      "label": "models",
+      "layer": "models",
+      "loc": 532,
+      "functions": 27,
+      "classes": 13,
+      "fan_in": 23,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.audit",
+      "label": "audit",
+      "layer": "audit",
+      "loc": 172,
+      "functions": 4,
+      "classes": 2,
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.collab.investigator",
+      "label": "collab.investigator",
+      "layer": "collab",
+      "loc": 37,
+      "functions": 1,
+      "classes": 2,
+      "fan_in": 8,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.collab.__init__",
+      "label": "collab.__init__",
+      "layer": "collab",
+      "loc": 41,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 7
+    },
+    {
+      "id": "sakshya.collab.actions",
+      "label": "collab.actions",
+      "layer": "collab",
+      "loc": 169,
+      "functions": 4,
+      "classes": 2,
+      "fan_in": 6,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.collab.permissions",
+      "label": "collab.permissions",
+      "layer": "collab",
+      "loc": 51,
+      "functions": 1,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.collab.raid",
+      "label": "collab.raid",
+      "layer": "collab",
+      "loc": 72,
+      "functions": 3,
+      "classes": 2,
+      "fan_in": 6,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.acquisition.__init__",
+      "label": "acquisition.__init__",
+      "layer": "acquisition",
+      "loc": 47,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 5
+    },
+    {
+      "id": "sakshya.acquisition.hashing",
+      "label": "acquisition.hashing",
+      "layer": "acquisition",
+      "loc": 23,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 6,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.acquisition.fixtures",
+      "label": "acquisition.fixtures",
+      "layer": "acquisition",
+      "loc": 319,
+      "functions": 8,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.acquisition.shadow",
+      "label": "acquisition.shadow",
+      "layer": "acquisition",
+      "loc": 306,
+      "functions": 11,
+      "classes": 3,
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.acquisition.audit_check",
+      "label": "acquisition.audit_check",
+      "layer": "acquisition",
+      "loc": 115,
+      "functions": 1,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.acquisition.models",
+      "label": "acquisition.models",
+      "layer": "acquisition",
+      "loc": 25,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 6,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.acquisition.audit",
+      "label": "acquisition.audit",
+      "layer": "acquisition",
+      "loc": 13,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 5,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.acquisition.adb",
+      "label": "acquisition.adb",
+      "layer": "acquisition",
+      "loc": 192,
+      "functions": 6,
+      "classes": 0,
+      "fan_in": 3,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.acquisition.raid",
+      "label": "acquisition.raid",
+      "layer": "acquisition",
+      "loc": 291,
+      "functions": 12,
+      "classes": 3,
+      "fan_in": 2,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.acquisition.acquire.device_info",
+      "label": "acquisition.acquire.device_info",
+      "layer": "acquisition",
+      "loc": 139,
+      "functions": 5,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.acquisition.acquire.__init__",
+      "label": "acquisition.acquire.__init__",
+      "layer": "acquisition",
+      "loc": 11,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.acquisition.acquire.content_providers",
+      "label": "acquisition.acquire.content_providers",
+      "layer": "acquisition",
+      "loc": 468,
+      "functions": 10,
+      "classes": 0,
+      "fan_in": 4,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.acquisition.acquire.orchestrator",
+      "label": "acquisition.acquire.orchestrator",
+      "layer": "acquisition",
+      "loc": 373,
+      "functions": 4,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 7
+    },
+    {
+      "id": "sakshya.acquisition.acquire.shared_storage",
+      "label": "acquisition.acquire.shared_storage",
+      "layer": "acquisition",
+      "loc": 519,
+      "functions": 6,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.report.verify",
+      "label": "report.verify",
+      "layer": "report",
+      "loc": 319,
+      "functions": 4,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.report.certificate",
+      "label": "report.certificate",
+      "layer": "report",
+      "loc": 209,
+      "functions": 3,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.report.__init__",
+      "label": "report.__init__",
+      "layer": "report",
+      "loc": 14,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.report.court_ready_bundle",
+      "label": "report.court_ready_bundle",
+      "layer": "report",
+      "loc": 319,
+      "functions": 6,
+      "classes": 1,
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.report.pdf_report",
+      "label": "report.pdf_report",
+      "layer": "report",
+      "loc": 466,
+      "functions": 8,
+      "classes": 0,
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.report.seal",
+      "label": "report.seal",
+      "layer": "report",
+      "loc": 181,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.fusion.__init__",
+      "label": "fusion.__init__",
+      "layer": "fusion",
+      "loc": 31,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 5
+    },
+    {
+      "id": "sakshya.fusion.temporal",
+      "label": "fusion.temporal",
+      "layer": "fusion",
+      "loc": 67,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.fusion.concealment",
+      "label": "fusion.concealment",
+      "layer": "fusion",
+      "loc": 182,
+      "functions": 4,
+      "classes": 0,
+      "fan_in": 3,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.fusion.engine",
+      "label": "fusion.engine",
+      "layer": "fusion",
+      "loc": 63,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 5
+    },
+    {
+      "id": "sakshya.fusion.graph",
+      "label": "fusion.graph",
+      "layer": "fusion",
+      "loc": 109,
+      "functions": 1,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.fusion.timeline",
+      "label": "fusion.timeline",
+      "layer": "fusion",
+      "loc": 43,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.fusion.models",
+      "label": "fusion.models",
+      "layer": "fusion",
+      "loc": 33,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.enrich.ocr",
+      "label": "enrich.ocr",
+      "layer": "enrich",
+      "loc": 304,
+      "functions": 7,
+      "classes": 2,
+      "fan_in": 2,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.enrich.__init__",
+      "label": "enrich.__init__",
+      "layer": "enrich",
+      "loc": 12,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.enrich.ai_client",
+      "label": "enrich.ai_client",
+      "layer": "enrich",
+      "loc": 331,
+      "functions": 9,
+      "classes": 6,
+      "fan_in": 2,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.enrich.ai_ocr",
+      "label": "enrich.ai_ocr",
+      "layer": "enrich",
+      "loc": 169,
+      "functions": 3,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.enrich.exif",
+      "label": "enrich.exif",
+      "layer": "enrich",
+      "loc": 129,
+      "functions": 5,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.enrich.rag",
+      "label": "enrich.rag",
+      "layer": "enrich",
+      "loc": 289,
+      "functions": 7,
+      "classes": 1,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.entities.__init__",
+      "label": "entities.__init__",
+      "layer": "entities",
+      "loc": 31,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.entities.entities",
+      "label": "entities.entities",
+      "layer": "entities",
+      "loc": 217,
+      "functions": 11,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.entities.models",
+      "label": "entities.models",
+      "layer": "entities",
+      "loc": 13,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.analyze.sop_checklist",
+      "label": "analyze.sop_checklist",
+      "layer": "analyze",
+      "loc": 126,
+      "functions": 1,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.stalkerware",
+      "label": "analyze.stalkerware",
+      "layer": "analyze",
+      "loc": 124,
+      "functions": 3,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.__init__",
+      "label": "analyze.__init__",
+      "layer": "analyze",
+      "loc": 26,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.analyze.legal_recommendations",
+      "label": "analyze.legal_recommendations",
+      "layer": "analyze",
+      "loc": 336,
+      "functions": 2,
+      "classes": 1,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.narrative",
+      "label": "analyze.narrative",
+      "layer": "analyze",
+      "loc": 334,
+      "functions": 12,
+      "classes": 2,
+      "fan_in": 1,
+      "fan_out": 6
+    },
+    {
+      "id": "sakshya.analyze.acquisition_checklist",
+      "label": "analyze.acquisition_checklist",
+      "layer": "analyze",
+      "loc": 265,
+      "functions": 3,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.bystander_redaction",
+      "label": "analyze.bystander_redaction",
+      "layer": "analyze",
+      "loc": 111,
+      "functions": 7,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.media_manipulation",
+      "label": "analyze.media_manipulation",
+      "layer": "analyze",
+      "loc": 146,
+      "functions": 3,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.concealment",
+      "label": "analyze.concealment",
+      "layer": "analyze",
+      "loc": 413,
+      "functions": 8,
+      "classes": 2,
+      "fan_in": 3,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.analyze.financial_graph",
+      "label": "analyze.financial_graph",
+      "layer": "analyze",
+      "loc": 140,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.prior_case_search",
+      "label": "analyze.prior_case_search",
+      "layer": "analyze",
+      "loc": 214,
+      "functions": 5,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.scam_patterns",
+      "label": "analyze.scam_patterns",
+      "layer": "analyze",
+      "loc": 336,
+      "functions": 11,
+      "classes": 1,
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.analyze.contradiction",
+      "label": "analyze.contradiction",
+      "layer": "analyze",
+      "loc": 301,
+      "functions": 8,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.triage.__init__",
+      "label": "triage.__init__",
+      "layer": "triage",
+      "loc": 18,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.triage.adapters",
+      "label": "triage.adapters",
+      "layer": "triage",
+      "loc": 148,
+      "functions": 5,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.triage.api",
+      "label": "triage.api",
+      "layer": "triage",
+      "loc": 3154,
+      "functions": 76,
+      "classes": 6,
+      "fan_in": 1,
+      "fan_out": 21
+    },
+    {
+      "id": "sakshya.recovery.artifacts",
+      "label": "recovery.artifacts",
+      "layer": "recovery",
+      "loc": 98,
+      "functions": 5,
+      "classes": 1,
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.recovery.__init__",
+      "label": "recovery.__init__",
+      "layer": "recovery",
+      "loc": 20,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.recovery.triage",
+      "label": "recovery.triage",
+      "layer": "recovery",
+      "loc": 132,
+      "functions": 6,
+      "classes": 2,
+      "fan_in": 3,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.recovery.recovery",
+      "label": "recovery.recovery",
+      "layer": "recovery",
+      "loc": 325,
+      "functions": 5,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 7
+    },
+    {
+      "id": "sakshya.recovery.models",
+      "label": "recovery.models",
+      "layer": "recovery",
+      "loc": 41,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.recovery.carver.records",
+      "label": "recovery.carver.records",
+      "layer": "recovery",
+      "loc": 58,
+      "functions": 2,
+      "classes": 1,
+      "fan_in": 7,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.recovery.carver.unallocated_carver",
+      "label": "recovery.carver.unallocated_carver",
+      "layer": "recovery",
+      "loc": 137,
+      "functions": 2,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.recovery.carver.sqlite_format",
+      "label": "recovery.carver.sqlite_format",
+      "layer": "recovery",
+      "loc": 323,
+      "functions": 12,
+      "classes": 3,
+      "fan_in": 6,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.recovery.carver.__init__",
+      "label": "recovery.carver.__init__",
+      "layer": "recovery",
+      "loc": 140,
+      "functions": 4,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 6
+    },
+    {
+      "id": "sakshya.recovery.carver.unstructured_fallback",
+      "label": "recovery.carver.unstructured_fallback",
+      "layer": "recovery",
+      "loc": 113,
+      "functions": 4,
+      "classes": 1,
+      "fan_in": 5,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.recovery.carver.false_positive_filter",
+      "label": "recovery.carver.false_positive_filter",
+      "layer": "recovery",
+      "loc": 167,
+      "functions": 7,
+      "classes": 0,
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.recovery.carver.freelist_carver",
+      "label": "recovery.carver.freelist_carver",
+      "layer": "recovery",
+      "loc": 142,
+      "functions": 3,
+      "classes": 0,
+      "fan_in": 1,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.recovery.carver.freeblock_carver",
+      "label": "recovery.carver.freeblock_carver",
+      "layer": "recovery",
+      "loc": 159,
+      "functions": 4,
+      "classes": 0,
+      "fan_in": 2,
+      "fan_out": 3
+    },
+    {
+      "id": "sakshya.recovery.whatsapp.__init__",
+      "label": "recovery.whatsapp.__init__",
+      "layer": "recovery",
+      "loc": 27,
+      "functions": 1,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.recovery.whatsapp.chat_carve",
+      "label": "recovery.whatsapp.chat_carve",
+      "layer": "recovery",
+      "loc": 218,
+      "functions": 9,
+      "classes": 2,
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "sakshya.recovery.whatsapp.decrypt",
+      "label": "recovery.whatsapp.decrypt",
+      "layer": "recovery",
+      "loc": 249,
+      "functions": 8,
+      "classes": 2,
+      "fan_in": 3,
+      "fan_out": 0
+    },
+    {
+      "id": "sakshya.recovery.wal_journal.__init__",
+      "label": "recovery.wal_journal.__init__",
+      "layer": "recovery",
+      "loc": 7,
+      "functions": 0,
+      "classes": 0,
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "sakshya.recovery.wal_journal.wal_recovery",
+      "label": "recovery.wal_journal.wal_recovery",
+      "layer": "recovery",
+      "loc": 104,
+      "functions": 3,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 4
+    },
+    {
+      "id": "sakshya.recovery.wal_journal.journal_recovery",
+      "label": "recovery.wal_journal.journal_recovery",
+      "layer": "recovery",
+      "loc": 123,
+      "functions": 4,
+      "classes": 1,
+      "fan_in": 2,
+      "fan_out": 4
+    }
+  ],
+  "edges": [
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.config",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.report.certificate",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.fusion.concealment",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.collab.actions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.report.seal",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.analyze.concealment",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.collab.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.cli",
+      "target": "sakshya.collab.permissions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.config",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.config",
+      "target": "sakshya.enrich.ocr",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.config",
+      "target": "sakshya.enrich.ai_client",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.config",
+      "target": "sakshya.enrich.ai_ocr",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.__init__",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.__init__",
+      "target": "sakshya.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.__init__",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.models",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.audit",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.collab.actions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.collab.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.acquisition.shadow",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.acquisition.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.__init__",
+      "target": "sakshya.collab.permissions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.actions",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.actions",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.permissions",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.permissions",
+      "target": "sakshya.collab.actions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.raid",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.raid",
+      "target": "sakshya.collab.actions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.raid",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.collab.raid",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.__init__",
+      "target": "sakshya.acquisition.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.__init__",
+      "target": "sakshya.acquisition.shadow",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.__init__",
+      "target": "sakshya.acquisition.adb",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.__init__",
+      "target": "sakshya.acquisition.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.__init__",
+      "target": "sakshya.acquisition.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.hashing",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.fixtures",
+      "target": "sakshya.acquisition.acquire.device_info",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.fixtures",
+      "target": "sakshya.acquisition.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.fixtures",
+      "target": "sakshya.acquisition.acquire.content_providers",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.fixtures",
+      "target": "sakshya.acquisition.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.shadow",
+      "target": "sakshya.acquisition.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.audit_check",
+      "target": "sakshya.acquisition.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.audit_check",
+      "target": "sakshya.acquisition.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.models",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.audit",
+      "target": "sakshya.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.raid",
+      "target": "sakshya.acquisition.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.raid",
+      "target": "sakshya.acquisition.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.device_info",
+      "target": "sakshya.acquisition.acquire.content_providers",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.device_info",
+      "target": "sakshya.acquisition.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.__init__",
+      "target": "sakshya.acquisition.acquire.orchestrator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.content_providers",
+      "target": "sakshya.acquisition.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.content_providers",
+      "target": "sakshya.acquisition.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.acquire.device_info",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.fixtures",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.acquire.content_providers",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.acquire.shared_storage",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.adb",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.orchestrator",
+      "target": "sakshya.acquisition.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.shared_storage",
+      "target": "sakshya.acquisition.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.shared_storage",
+      "target": "sakshya.acquisition.acquire.content_providers",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.shared_storage",
+      "target": "sakshya.acquisition.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.acquisition.acquire.shared_storage",
+      "target": "sakshya.acquisition.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.verify",
+      "target": "sakshya.collab.actions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.verify",
+      "target": "sakshya.collab.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.verify",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.verify",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.certificate",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.certificate",
+      "target": "sakshya.collab.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.certificate",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.__init__",
+      "target": "sakshya.report.seal",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.__init__",
+      "target": "sakshya.report.verify",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.__init__",
+      "target": "sakshya.report.certificate",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.__init__",
+      "target": "sakshya.report.pdf_report",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.court_ready_bundle",
+      "target": "sakshya.report.pdf_report",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.pdf_report",
+      "target": "sakshya.analyze.acquisition_checklist",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.seal",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.seal",
+      "target": "sakshya.collab.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.report.seal",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.__init__",
+      "target": "sakshya.fusion.timeline",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.__init__",
+      "target": "sakshya.fusion.engine",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.__init__",
+      "target": "sakshya.fusion.temporal",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.__init__",
+      "target": "sakshya.fusion.concealment",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.__init__",
+      "target": "sakshya.fusion.graph",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.temporal",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.concealment",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.concealment",
+      "target": "sakshya.fusion.temporal",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.concealment",
+      "target": "sakshya.recovery.triage",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.engine",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.engine",
+      "target": "sakshya.fusion.timeline",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.engine",
+      "target": "sakshya.fusion.temporal",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.engine",
+      "target": "sakshya.fusion.concealment",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.engine",
+      "target": "sakshya.fusion.graph",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.graph",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.timeline",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.fusion.models",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ocr",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ocr",
+      "target": "sakshya.timeparse",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ocr",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.__init__",
+      "target": "sakshya.enrich.exif",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.__init__",
+      "target": "sakshya.enrich.ocr",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ai_ocr",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ai_ocr",
+      "target": "sakshya.enrich.ai_client",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ai_ocr",
+      "target": "sakshya.timeparse",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.ai_ocr",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.exif",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.exif",
+      "target": "sakshya.timeparse",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.enrich.exif",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.entities.__init__",
+      "target": "sakshya.entities.entities",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.entities.entities",
+      "target": "sakshya.entities.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.entities.models",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.__init__",
+      "target": "sakshya.analyze.narrative",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.__init__",
+      "target": "sakshya.analyze.concealment",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.narrative",
+      "target": "sakshya.analyze.concealment",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.narrative",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.narrative",
+      "target": "sakshya.collab.actions",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.narrative",
+      "target": "sakshya.collab.investigator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.narrative",
+      "target": "sakshya.timeparse",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.narrative",
+      "target": "sakshya.hashing",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.concealment",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.concealment",
+      "target": "sakshya.analyze.contradiction",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.concealment",
+      "target": "sakshya.collab.raid",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.analyze.concealment",
+      "target": "sakshya.timeparse",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.__init__",
+      "target": "sakshya.triage.adapters",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.__init__",
+      "target": "sakshya.triage.api",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.adapters",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.watchlist",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.scam_patterns",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.prior_case_search",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.report.court_ready_bundle",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.legal_recommendations",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.bystander_redaction",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.financial_graph",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.media_manipulation",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.stalkerware",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.audit",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.sop_checklist",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.report.pdf_report",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.acquisition.adb",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.contradiction",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.analyze.acquisition_checklist",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.triage.adapters",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.recovery.triage",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.enrich.rag",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.acquisition.acquire.orchestrator",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.triage.api",
+      "target": "sakshya.report.verify",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.artifacts",
+      "target": "sakshya.recovery.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.__init__",
+      "target": "sakshya.recovery.recovery",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.wal_journal.journal_recovery",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.wal_journal.wal_recovery",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.triage",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.artifacts",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.whatsapp.chat_carve",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.recovery",
+      "target": "sakshya.recovery.whatsapp.decrypt",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.models",
+      "target": "sakshya.models",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.unallocated_carver",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.unallocated_carver",
+      "target": "sakshya.recovery.carver.unstructured_fallback",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.unallocated_carver",
+      "target": "sakshya.recovery.carver.freeblock_carver",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.unallocated_carver",
+      "target": "sakshya.recovery.carver.sqlite_format",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.__init__",
+      "target": "sakshya.recovery.carver.false_positive_filter",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.__init__",
+      "target": "sakshya.recovery.carver.freelist_carver",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.__init__",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.__init__",
+      "target": "sakshya.recovery.carver.freeblock_carver",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.__init__",
+      "target": "sakshya.recovery.carver.sqlite_format",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.__init__",
+      "target": "sakshya.recovery.carver.unallocated_carver",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.false_positive_filter",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.freelist_carver",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.freelist_carver",
+      "target": "sakshya.recovery.carver.unstructured_fallback",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.freelist_carver",
+      "target": "sakshya.recovery.carver.sqlite_format",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.freeblock_carver",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.freeblock_carver",
+      "target": "sakshya.recovery.carver.unstructured_fallback",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.carver.freeblock_carver",
+      "target": "sakshya.recovery.carver.sqlite_format",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.whatsapp.__init__",
+      "target": "sakshya.recovery.whatsapp.decrypt",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.whatsapp.__init__",
+      "target": "sakshya.recovery.whatsapp.chat_carve",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.whatsapp.chat_carve",
+      "target": "sakshya.recovery.whatsapp.decrypt",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.__init__",
+      "target": "sakshya.recovery.wal_journal.journal_recovery",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.__init__",
+      "target": "sakshya.recovery.wal_journal.wal_recovery",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.wal_recovery",
+      "target": "sakshya.recovery.carver.false_positive_filter",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.wal_recovery",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.wal_recovery",
+      "target": "sakshya.recovery.carver.unstructured_fallback",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.wal_recovery",
+      "target": "sakshya.recovery.carver.sqlite_format",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.journal_recovery",
+      "target": "sakshya.recovery.carver.false_positive_filter",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.journal_recovery",
+      "target": "sakshya.recovery.carver.records",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.journal_recovery",
+      "target": "sakshya.recovery.carver.unstructured_fallback",
+      "weight": 1,
+      "kind": "import"
+    },
+    {
+      "source": "sakshya.recovery.wal_journal.journal_recovery",
+      "target": "sakshya.recovery.carver.sqlite_format",
+      "weight": 1,
+      "kind": "import"
+    }
+  ],
+  "graph_type": "Module Import Graph",
+  "nodes_count": 84,
+  "edges_count": 192
+}

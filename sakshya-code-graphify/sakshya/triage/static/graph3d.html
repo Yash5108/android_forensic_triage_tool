@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAKSHYA :: 3D Intelligence Graph</title>
+<style>
+    :root {
+        --bg-term: #06090e;
+        --bg-pane: #0d131f;
+        --border-term: #1e293b;
+        --text-term: #e2e8f0;
+        --text-dim: #94a3b8;
+        --term-green: #10b981;
+        --term-green-bg: #042f2e;
+        --term-amber: #f59e0b;
+        --term-red: #ef4444;
+        --term-blue: #3b82f6;
+        --term-cyan: #06b6d4;
+        --term-purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+        width: 100%; height: 100%;
+        background: var(--bg-term);
+        color: var(--text-term);
+        font-family: 'JetBrains Mono', 'Consolas', monospace;
+        font-size: 13px;
+        overflow: hidden;
+    }
+    #topbar {
+        position: fixed; top: 0; left: 0; right: 0; height: 46px;
+        background: #04070d; border-bottom: 1px solid var(--border-term);
+        display: flex; align-items: center; gap: 14px; padding: 0 16px;
+        z-index: 20;
+    }
+    #topbar .brand { color: var(--term-cyan); font-weight: 700; letter-spacing: 0.5px; }
+    #topbar .brand small { color: var(--text-dim); font-weight: 400; margin-left: 8px; }
+    .ctl { display: flex; align-items: center; gap: 6px; }
+    .ctl label { color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    select, input[type=text] {
+        background: var(--bg-pane); color: var(--text-term); border: 1px solid var(--border-term);
+        padding: 5px 8px; font-family: inherit; font-size: 12px; border-radius: 3px;
+    }
+    button {
+        background: var(--bg-pane); color: var(--term-cyan); border: 1px solid var(--border-term);
+        padding: 6px 12px; font-family: inherit; font-size: 12px; border-radius: 3px; cursor: pointer;
+        letter-spacing: 0.3px;
+    }
+    button:hover { border-color: var(--term-cyan); background: #0f1a2b; }
+    button.primary { border-color: var(--term-cyan); color: #04141a; background: var(--term-cyan); }
+    button.primary:hover { background: #22d3ee; }
+    #status { margin-left: auto; color: var(--text-dim); font-size: 11px; display: flex; align-items: center; gap: 8px; }
+    #status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--term-red); display: inline-block; }
+    #status .dot.live { background: var(--term-green); box-shadow: 0 0 6px var(--term-green); }
+
+    #canvas-wrap { position: fixed; top: 46px; left: 0; right: 0; bottom: 0; }
+    canvas { display: block; }
+
+    #legend {
+        position: fixed; left: 14px; bottom: 14px; z-index: 15;
+        background: rgba(13,19,31,0.9); border: 1px solid var(--border-term); border-radius: 4px;
+        padding: 10px 12px; max-width: 240px;
+    }
+    #legend h4 { color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .legend-row { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-dim); margin: 3px 0; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    #hint {
+        position: fixed; right: 14px; bottom: 14px; z-index: 15; text-align: right;
+        color: var(--text-dim); font-size: 10.5px; line-height: 1.6;
+        background: rgba(13,19,31,0.75); border: 1px solid var(--border-term); border-radius: 4px; padding: 8px 10px;
+    }
+
+    #inspector {
+        position: fixed; top: 60px; right: 14px; width: 260px; z-index: 15;
+        background: rgba(13,19,31,0.95); border: 1px solid var(--border-term); border-radius: 4px;
+        padding: 12px 14px; display: none;
+    }
+    #inspector.open { display: block; }
+    #inspector .close { float: right; cursor: pointer; color: var(--text-dim); }
+    #inspector h3 { color: var(--term-cyan); font-size: 13px; margin-bottom: 8px; word-break: break-all; }
+    #inspector .row { display: flex; justify-content: space-between; font-size: 11.5px; padding: 3px 0; border-bottom: 1px dashed var(--border-term); color: var(--text-dim); }
+    #inspector .row b { color: var(--text-term); font-weight: 500; }
+    #inspector .badge { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 10px; font-size: 10px; }
+    #inspector .badge.anom { background: var(--term-red); color: #fff; }
+
+    #empty-state {
+        position: fixed; inset: 46px 0 0 0; display: none;
+        align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+        color: var(--text-dim); z-index: 10;
+    }
+    #empty-state.show { display: flex; }
+    #empty-state b { color: var(--text-term); }
+
+    #loading {
+        position: fixed; inset: 46px 0 0 0; display: none;
+        align-items: center; justify-content: center; color: var(--term-cyan); z-index: 25;
+        font-size: 12px; letter-spacing: 0.5px;
+    }
+    #loading.show { display: flex; }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+    <div class="brand">SAKSHYA <small>3D INTELLIGENCE GRAPH · ORBIT VIEW</small></div>
+
+    <div class="ctl">
+        <label>Graph</label>
+        <select id="graphType">
+            <optgroup label="Case Evidence">
+                <option value="social">Social / Comms Graph</option>
+                <option value="financial">Financial Money-Trail</option>
+            </optgroup>
+            <optgroup label="Codebase Structure (real source, no fixtures/tests)">
+                <option value="code_module" selected>Code: Module Import Graph</option>
+                <option value="code_call">Code: Function Call Graph</option>
+            </optgroup>
+            <option value="demo">Demo Sample</option>
+        </select>
+    </div>
+    <div class="ctl">
+        <label>Case ID</label>
+        <input id="caseId" type="text" placeholder="RAID-2026-0719-BRIBERY-001" style="width:200px">
+    </div>
+    <button id="loadBtn" class="primary">Load</button>
+    <button id="fileBtn">Load JSON File</button>
+    <button id="autoRotateBtn">Auto-Orbit: Off</button>
+    <button id="resetBtn">Reset View</button>
+    <input type="file" id="fileInput" accept="application/json" style="display:none">
+
+    <div id="status"><span class="dot" id="statusDot"></span><span id="statusText">Not connected</span></div>
+</div>
+
+<div id="canvas-wrap"></div>
+
+<div id="loading">RENDERING GRAPH…</div>
+
+<div id="empty-state">
+    <div>⚠ <b>No graph data loaded.</b></div>
+    <div>Enter a Case ID and click <b>Load</b>, or try <b>Demo Sample</b> from the Graph dropdown.</div>
+</div>
+
+<div id="legend">
+    <h4>Legend</h4>
+    <div id="legend-body"></div>
+</div>
+
+<div id="hint">
+    Drag&nbsp;=&nbsp;orbit (X/Y)&nbsp;·&nbsp;Right-drag&nbsp;=&nbsp;pan&nbsp;·&nbsp;Scroll&nbsp;=&nbsp;zoom&nbsp;·&nbsp;Click node&nbsp;=&nbsp;inspect
+</div>
+
+<div id="inspector">
+    <span class="close" id="inspectorClose">✕</span>
+    <h3 id="inspTitle">—</h3>
+    <div id="inspBody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+    "use strict";
+
+    // ---------------------------------------------------------------
+    // Theme
+    // ---------------------------------------------------------------
+    const COLOR = {
+        bg: 0x06090e,
+        node: 0x3b82f6,
+        nodeAnom: 0xef4444,
+        nodeDevice: 0x06b6d4,
+        nodeHub: 0xa855f7,
+        edge: 0x67e8f9,
+        edgeHi: 0x06b6d4,
+        text: '#e2e8f0'
+    };
+
+    // One color per real architectural layer/subpackage of sakshya/ — used only
+    // for the "Codebase Structure" graphs, so the 3D view reads as the actual
+    // module boundaries of the shipped package, not an arbitrary palette.
+    const LAYER_COLOR = {
+        root: 0x94a3b8, acquisition: 0x06b6d4, analyze: 0xa855f7,
+        collab: 0xf59e0b, enrich: 0x22c55e, entities: 0xec4899,
+        fusion: 0x3b82f6, recovery: 0xef4444, report: 0xeab308,
+        triage: 0x14b8a6, cli: 0xf472b6, models: 0xffffff,
+        hashing: 0xfacc15, config: 0x64748b, audit: 0xd946ef,
+        timeparse: 0x84cc16, watchlist: 0xfb923c,
+    };
+    function layerColor(layer) {
+        return LAYER_COLOR[layer] !== undefined ? LAYER_COLOR[layer] : 0x64748b;
+    }
+
+    // ---------------------------------------------------------------
+    // Scene setup
+    // ---------------------------------------------------------------
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(COLOR.bg);
+    scene.fog = new THREE.FogExp2(COLOR.bg, 0.0025);
+
+    const camera = new THREE.PerspectiveCamera(55, wrap.clientWidth / wrap.clientHeight, 0.1, 5000);
+    camera.position.set(0, 60, 340);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 40;
+    controls.maxDistance = 1400;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.1;
+    const autoRotateBtn = document.getElementById('autoRotateBtn');
+    autoRotateBtn.disabled = true;
+    autoRotateBtn.textContent = 'Auto-Orbit: Off';
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const key = new THREE.PointLight(0x88ccff, 1.1, 2000);
+    key.position.set(200, 300, 200);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xa855f7, 0.6, 2000);
+    rim.position.set(-250, -150, -250);
+    scene.add(rim);
+
+    // Subtle 3-axis reference gizmo so the "3 axis orbit" is visually legible
+    const axesGroup = new THREE.Group();
+    function axisLine(dir, color) {
+        const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.35 });
+        const geo = new THREE.BufferGeometry().setFromPoints([
+            dir.clone().multiplyScalar(-1000), dir.clone().multiplyScalar(1000)
+        ]);
+        return new THREE.Line(geo, mat);
+    }
+    axesGroup.add(axisLine(new THREE.Vector3(1, 0, 0), 0xef4444));
+    axesGroup.add(axisLine(new THREE.Vector3(0, 1, 0), 0x10b981));
+    axesGroup.add(axisLine(new THREE.Vector3(0, 0, 1), 0x3b82f6));
+    scene.add(axesGroup);
+
+    window.addEventListener('resize', () => {
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+    // ---------------------------------------------------------------
+    // Label sprites (billboarded canvas text)
+    // ---------------------------------------------------------------
+    function makeLabelSprite(text, color) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const fontSize = 34;
+        ctx.font = `600 ${fontSize}px 'JetBrains Mono', monospace`;
+        const w = Math.min(ctx.measureText(text).width + 24, 900);
+        canvas.width = w;
+        canvas.height = fontSize + 16;
+        ctx.font = `600 ${fontSize}px 'JetBrains Mono', monospace`;
+        ctx.fillStyle = 'rgba(6,9,14,0.72)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = color || '#e2e8f0';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 10, canvas.height / 2 + 2);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.minFilter = THREE.LinearFilter;
+        const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+        const sprite = new THREE.Sprite(mat);
+        const scale = 0.16;
+        sprite.scale.set(canvas.width * scale, canvas.height * scale, 1);
+        sprite.renderOrder = 999;
+        return sprite;
+    }
+
+    // ---------------------------------------------------------------
+    // Graph state
+    // ---------------------------------------------------------------
+    let nodeObjs = [];   // {id, mesh, label, data, vx, vy, vz}
+    let edgeObjs = [];   // {source, target, line}
+    let graphGroup = new THREE.Group();
+    scene.add(graphGroup);
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    function clearGraph() {
+        graphGroup.traverse(o => {
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) o.material.dispose();
+        });
+        scene.remove(graphGroup);
+        graphGroup = new THREE.Group();
+        scene.add(graphGroup);
+        nodeObjs = [];
+        edgeObjs = [];
+    }
+
+    function colorForNode(n) {
+        if (n.layer !== undefined) return layerColor(n.layer);          // codebase graphs
+        if (n.id === 'DEVICE') return COLOR.nodeDevice;
+        if (n.is_anomalous) return COLOR.nodeAnom;
+        if ((n.tx_count || 0) > 3 || (n.frequency || 0) > 15) return COLOR.nodeHub;
+        return COLOR.node;
+    }
+
+    function sizeForNode(n) {
+        const base = 4.2;
+        if (n.layer !== undefined) {
+            // Module graph: size by how depended-upon it is (fan_in) + its own size (loc).
+            // Call graph: size by how often it's actually called (calls_in).
+            const weight = (n.fan_in !== undefined)
+                ? (n.fan_in * 2 + n.fan_out + (n.loc || 0) / 40)
+                : (n.calls_in * 2 + (n.calls_out || 0));
+            return Math.min(base + Math.sqrt(weight) * 1.5, 17);
+        }
+        const weight = (n.frequency || 0) + (n.tx_count || 0) * 2 + ((n.total_sent || 0) + (n.total_received || 0)) / 5000;
+        return Math.min(base + Math.sqrt(weight) * 1.6, 16);
+    }
+
+    function buildGraph(graph) {
+        clearGraph();
+        const nodes = graph.nodes || [];
+        const edges = graph.edges || [];
+
+        if (!nodes.length) {
+            document.getElementById('empty-state').classList.add('show');
+            updateLegend(graph._kind);
+            return;
+        }
+        document.getElementById('empty-state').classList.remove('show');
+
+        // Random initial placement inside a sphere -> settled by force sim
+        const R = 160 + Math.cbrt(nodes.length) * 35;
+        nodes.forEach((n, i) => {
+            const geo = new THREE.SphereGeometry(sizeForNode(n), 20, 20);
+            const mat = new THREE.MeshStandardMaterial({
+                color: colorForNode(n), roughness: 0.4, metalness: 0.15,
+                emissive: colorForNode(n), emissiveIntensity: 0.18
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            const phi = Math.acos(2 * Math.random() - 1);
+            const theta = Math.random() * Math.PI * 2;
+            mesh.position.set(
+                R * Math.sin(phi) * Math.cos(theta) * Math.random(),
+                R * Math.sin(phi) * Math.sin(theta) * Math.random(),
+                R * Math.cos(phi) * Math.random()
+            );
+            mesh.userData = { kind: 'node', data: n };
+            graphGroup.add(mesh);
+
+            const label = makeLabelSprite(String(n.label || n.id), '#e2e8f0');
+            label.position.copy(mesh.position);
+            label.position.y += sizeForNode(n) + 6;
+            graphGroup.add(label);
+
+            nodeObjs.push({ id: n.id, mesh, label, data: n, vx: 0, vy: 0, vz: 0 });
+        });
+
+        const idIndex = {};
+        nodeObjs.forEach((n, i) => idIndex[n.id] = i);
+
+        edges.forEach(e => {
+            const a = idIndex[e.source];
+            const b = idIndex[e.target];
+            if (a === undefined || b === undefined) return;
+            const weight = (e.weight || e.amount || 1);
+            const mat = new THREE.LineBasicMaterial({
+                color: COLOR.edge, transparent: true,
+                opacity: Math.min(0.48 + Math.log10(weight + 1) * 0.16, 0.98)
+            });
+            const geo = new THREE.BufferGeometry().setFromPoints([
+                nodeObjs[a].mesh.position.clone(), nodeObjs[b].mesh.position.clone()
+            ]);
+            const line = new THREE.Line(geo, mat);
+            graphGroup.add(line);
+            edgeObjs.push({ a, b, line, data: e });
+        });
+
+        updateLegend(graph._kind, { nodeCount: nodes.length, edgeCount: edges.length, meta: graph });
+        fitCameraToGraph();
+    }
+
+    function fitCameraToGraph() {
+        if (!nodeObjs.length) return;
+        const box = new THREE.Box3();
+        nodeObjs.forEach(n => box.expandByPoint(n.mesh.position));
+        const size = box.getSize(new THREE.Vector3()).length();
+        const center = box.getCenter(new THREE.Vector3());
+        controls.target.copy(center);
+        const dist = Math.max(size * 0.9, 80);
+        camera.position.set(center.x + dist * 0.4, center.y + dist * 0.35, center.z + dist * 0.85);
+        camera.updateProjectionMatrix();
+    }
+
+    // ---------------------------------------------------------------
+    // Simple 3D force-directed layout (runs continuously, damped)
+    // ---------------------------------------------------------------
+    const REPEL = 2600;
+    const SPRING_LEN = 55;
+    const SPRING_K = 0.02;
+    const CENTER_K = 0.0025;
+    const DAMPING = 0.85;
+
+    function stepSimulation() {
+        return;
+        const n = nodeObjs.length;
+        if (!n) return;
+
+        // Repulsion (O(n^2) — fine up to a few hundred nodes)
+        for (let i = 0; i < n; i++) {
+            const ni = nodeObjs[i];
+            for (let j = i + 1; j < n; j++) {
+                const nj = nodeObjs[j];
+                const dx = ni.mesh.position.x - nj.mesh.position.x;
+                const dy = ni.mesh.position.y - nj.mesh.position.y;
+                const dz = ni.mesh.position.z - nj.mesh.position.z;
+                let distSq = dx * dx + dy * dy + dz * dz + 0.01;
+                const dist = Math.sqrt(distSq);
+                const force = REPEL / distSq;
+                const fx = (dx / dist) * force, fy = (dy / dist) * force, fz = (dz / dist) * force;
+                ni.vx += fx; ni.vy += fy; ni.vz += fz;
+                nj.vx -= fx; nj.vy -= fy; nj.vz -= fz;
+            }
+            // gravity toward center
+            ni.vx -= ni.mesh.position.x * CENTER_K;
+            ni.vy -= ni.mesh.position.y * CENTER_K;
+            ni.vz -= ni.mesh.position.z * CENTER_K;
+        }
+
+        // Springs along edges
+        edgeObjs.forEach(e => {
+            const a = nodeObjs[e.a], b = nodeObjs[e.b];
+            const dx = b.mesh.position.x - a.mesh.position.x;
+            const dy = b.mesh.position.y - a.mesh.position.y;
+            const dz = b.mesh.position.z - a.mesh.position.z;
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz) + 0.01;
+            const diff = (dist - SPRING_LEN) * SPRING_K;
+            const fx = (dx / dist) * diff, fy = (dy / dist) * diff, fz = (dz / dist) * diff;
+            a.vx += fx; a.vy += fy; a.vz += fz;
+            b.vx -= fx; b.vy -= fy; b.vz -= fz;
+        });
+
+        // Integrate
+        nodeObjs.forEach(n => {
+            n.vx *= DAMPING; n.vy *= DAMPING; n.vz *= DAMPING;
+            n.mesh.position.x += n.vx * 0.016;
+            n.mesh.position.y += n.vy * 0.016;
+            n.mesh.position.z += n.vz * 0.016;
+            n.label.position.copy(n.mesh.position);
+            n.label.position.y += sizeForNode(n.data) + 6;
+        });
+
+        // Update edge geometry
+        edgeObjs.forEach(e => {
+            const posAttr = e.line.geometry.attributes.position;
+            const a = nodeObjs[e.a].mesh.position, b = nodeObjs[e.b].mesh.position;
+            posAttr.setXYZ(0, a.x, a.y, a.z);
+            posAttr.setXYZ(1, b.x, b.y, b.z);
+            posAttr.needsUpdate = true;
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // Legend
+    // ---------------------------------------------------------------
+    function updateLegend(kind, stats) {
+        const el = document.getElementById('legend-body');
+        let rows = '';
+        if (kind === 'financial') {
+            rows += legendRow(0x06b6d4, 'Device / Suspect account');
+            rows += legendRow(0xa855f7, 'High-volume node (hub)');
+            rows += legendRow(0x3b82f6, 'Counterparty');
+            rows += legendRow(0xef4444, 'Flagged / anomalous');
+        } else if (kind === 'social') {
+            rows += legendRow(0x06b6d4, 'Device (root)');
+            rows += legendRow(0xa855f7, 'Frequent contact (hub)');
+            rows += legendRow(0x3b82f6, 'Contact');
+            rows += legendRow(0xef4444, 'Anomalous pattern');
+        } else if (kind === 'code_module' || kind === 'code_call') {
+            Object.keys(LAYER_COLOR).forEach(layer => {
+                if (stats && stats.meta && stats.meta.nodes && !stats.meta.nodes.some(n => n.layer === layer)) return;
+                rows += legendRow(LAYER_COLOR[layer], 'sakshya.' + layer + (layer === 'root' ? ' (top-level)' : '/'));
+            });
+            rows += `<div style="margin-top:6px;border-top:1px dashed var(--border-term);padding-top:6px;color:var(--text-dim);">
+                Node size = ${kind === 'code_module' ? 'fan-in + LOC' : 'times called'}<br>
+                Source: real <code>sakshya/</code> package only —<br>tests, fixtures & demo scripts excluded.</div>`;
+        } else {
+            rows += legendRow(0x3b82f6, 'Node');
+            rows += legendRow(0xef4444, 'Flagged');
+        }
+        if (stats) {
+            rows += `<div style="margin-top:6px;border-top:1px dashed var(--border-term);padding-top:6px;">
+                Nodes: <b style="color:var(--text-term)">${stats.nodeCount}</b> ·
+                Edges: <b style="color:var(--text-term)">${stats.edgeCount}</b></div>`;
+        }
+        el.innerHTML = rows;
+    }
+    function legendRow(hex, label) {
+        const c = '#' + hex.toString(16).padStart(6, '0');
+        return `<div class="legend-row"><span class="swatch" style="background:${c}"></span>${label}</div>`;
+    }
+
+    // ---------------------------------------------------------------
+    // Inspector (click a node)
+    // ---------------------------------------------------------------
+    const inspector = document.getElementById('inspector');
+    document.getElementById('inspectorClose').onclick = () => inspector.classList.remove('open');
+
+    renderer.domElement.addEventListener('click', (ev) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects(nodeObjs.map(n => n.mesh));
+        if (!hits.length) return;
+        const n = hits[0].object.userData.data;
+        showInspector(n);
+    });
+
+    function showInspector(n) {
+        document.getElementById('inspTitle').textContent = n.label || n.id;
+        let rows = '';
+        const skip = ['label', 'id', 'anomaly_types', 'anomaly_detail', 'is_anomalous'];
+        Object.keys(n).forEach(k => {
+            if (skip.includes(k)) return;
+            let v = n[k];
+            if (Array.isArray(v)) v = v.join(', ');
+            rows += `<div class="row"><span>${k.replace(/_/g, ' ')}</span><b>${v}</b></div>`;
+        });
+        if (n.is_anomalous) {
+            rows += `<div class="badge anom">⚠ ${(n.anomaly_types || []).join(', ')}</div>`;
+        }
+        document.getElementById('inspBody').innerHTML = rows;
+        inspector.classList.add('open');
+    }
+
+    // ---------------------------------------------------------------
+    // Data loading
+    // ---------------------------------------------------------------
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const loading = document.getElementById('loading');
+
+    function setStatus(live, text) {
+        statusDot.classList.toggle('live', !!live);
+        statusText.textContent = text;
+    }
+
+    function demoGraph() {
+        // Synthetic sample data — for UI demonstration only, not case evidence.
+        const nodes = [
+            { id: 'DEVICE', label: 'DEVICE (Suspect Phone)', frequency: 0, is_anomalous: false },
+            { id: 'contact_a', label: '+91 90000 11111', frequency: 42, is_anomalous: true, anomaly_types: ['frequency_spike'] },
+            { id: 'contact_b', label: '+91 90000 22222', frequency: 12, is_anomalous: false },
+            { id: 'contact_c', label: '+91 90000 33333', frequency: 30, is_anomalous: true, anomaly_types: ['late_night_only'] },
+            { id: 'contact_d', label: 'upi_merchant@okhdfc', frequency: 6, is_anomalous: false },
+            { id: 'contact_e', label: '+91 90000 55555', frequency: 3, is_anomalous: false }
+        ];
+        const edges = [
+            { source: 'DEVICE', target: 'contact_a', weight: 42 },
+            { source: 'DEVICE', target: 'contact_b', weight: 12 },
+            { source: 'DEVICE', target: 'contact_c', weight: 30 },
+            { source: 'DEVICE', target: 'contact_d', weight: 6 },
+            { source: 'DEVICE', target: 'contact_e', weight: 3 },
+            { source: 'contact_a', target: 'contact_c', weight: 8 }
+        ];
+        return { nodes, edges, _kind: 'social' };
+    }
+
+    async function loadGraph() {
+        const type = document.getElementById('graphType').value;
+        const caseId = document.getElementById('caseId').value.trim();
+        loading.classList.add('show');
+        setStatus(false, 'Loading…');
+        try {
+            if (type === 'demo') {
+                buildGraph(demoGraph());
+                setStatus(true, 'Demo sample loaded (not case evidence)');
+                return;
+            }
+            if (type === 'code_module' || type === 'code_call') {
+                const file = type === 'code_module' ? 'code_module_graph.json' : 'code_call_graph.json';
+                const resp = await fetch(file);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status} — run graphify_code.py to generate ${file}`);
+                const data = await resp.json();
+                data._kind = type;
+                buildGraph(data);
+                setStatus(true, `${data.graph_type} · ${data.nodes_count} nodes / ${data.edges_count} edges (static analysis)`);
+                return;
+            }
+            const endpoint = type === 'financial'
+                ? '/api/intelligence/financial-graph'
+                : '/api/analysis/social-graph';
+            const url = endpoint + (caseId ? `?case_id=${encodeURIComponent(caseId)}` : '');
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            data._kind = type;
+            buildGraph(data);
+            setStatus(true, `Connected · ${data.case_id || caseId || 'active case'}`);
+        } catch (err) {
+            console.error(err);
+            setStatus(false, 'Offline — showing demo sample (' + err.message + ')');
+            buildGraph(demoGraph());
+        } finally {
+            loading.classList.remove('show');
+        }
+    }
+
+    document.getElementById('loadBtn').addEventListener('click', loadGraph);
+    document.getElementById('graphType').addEventListener('change', () => {
+        const t = document.getElementById('graphType').value;
+        const isCode = (t === 'code_module' || t === 'code_call');
+        document.getElementById('caseId').disabled = isCode;
+        document.getElementById('caseId').placeholder = isCode ? '(not used for codebase graphs)' : 'RAID-2026-0719-BRIBERY-001';
+        if (isCode || t === 'demo') loadGraph();
+    });
+
+    document.getElementById('fileBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+    document.getElementById('fileInput').addEventListener('change', (ev) => {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const data = JSON.parse(reader.result);
+                data._kind = data._kind || (data.graph_type ? 'financial' : 'social');
+                buildGraph(data);
+                setStatus(true, `Loaded local file: ${file.name}`);
+            } catch (e) {
+                alert('Invalid JSON file: ' + e.message);
+            }
+        };
+        reader.readAsText(file);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', fitCameraToGraph);
+
+    // Pull case id from URL (?case_id=...) if present, for deep-linking from the main dashboard
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('case_id')) document.getElementById('caseId').value = params.get('case_id');
+    if (params.get('graph')) document.getElementById('graphType').value = params.get('graph');
+
+    // ---------------------------------------------------------------
+    // Render loop
+    // ---------------------------------------------------------------
+    function animate() {
+        requestAnimationFrame(animate);
+        stepSimulation();
+        controls.update();
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    // Initial load — defaults to the real codebase structure, not case evidence
+    document.getElementById('caseId').disabled = true;
+    document.getElementById('caseId').placeholder = '(not used for codebase graphs)';
+    updateLegend('code_module');
+    loadGraph();
+})();
+</script>
+</body>
+</html>
